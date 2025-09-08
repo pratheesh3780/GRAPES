@@ -1,0 +1,214 @@
+:root{
+  --brand: #634360;        /* primary purple */
+  --brand-600: #563a53;
+  --brand-100: #f0ddef;    /* soft lilac for tints */
+  --text: #0f172a;
+  --muted: #6b7280;
+  --radius: 16px;
+  --shadow: 0 12px 30px rgba(0,0,0,.10);
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+}
+
+/* headings use Outfit for a Posit-like tone */
+h1, h2, .display, .hero-title {
+  font-family: Outfit, Inter, system-ui, sans-serif;
+  letter-spacing: .2px;
+}
+
+/* navbar polish */
+.navbar {
+  backdrop-filter: saturate(140%) blur(6px);
+  box-shadow: 0 2px 20px rgba(0,0,0,.06);
+}
+.navbar-brand img { height: 28px; }
+
+
+/* links and accents */
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* footer icons spacing */
+.nav-footer .bi { margin: 0 .25rem; }
+
+/* callouts */
+.callout-note, .callout-important {
+  border-radius: var(--radius);
+}
+
+/* code blocks rounded */
+pre, code { border-radius: 10px !important; }
+
+/* dark-mode tweaks handled via theme-dark.scss */
+
+/* Default navbar link style */
+.navbar a {
+  color: #ffffff; /* default text color */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* On hover */
+.navbar a:hover {
+  color: #fff130; /* change to your preferred hover color */
+}
+
+/* When clicked/active */
+.navbar a:active,
+.navbar a:focus,
+.navbar .active > a {
+  color: #050800; /* change to your preferred active/click color */
+}
+
+/* cards */
+.sb-card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(99,67,96,.08);
+}  
+
+
+/* ===== GRAPES hero: high-contrast, readable ===== */
+:root{
+  /* grape palette tuned for contrast on light bg */
+  --grape-50:  #f7f2fb;
+  --grape-100: #efe5f8;
+  --grape-200: #dfcdf1;
+  --grape-400: #a97ad6;
+  --grape-500: #8a5ec6;   /* primary */
+  --grape-600: #6a3ea1;   /* brand anchor */
+  --grape-700: #552f86;   /* hover */
+  --ink-900:   #1a1030;   /* headings (very dark grape) */
+  --ink-700:   #2e1d52;   /* body/lead */
+  --ring:      rgba(106,62,161,.28);
+  --chip-bg:   rgba(106,62,161,.08);
+  --chip-bd:   rgba(106,62,161,.18);
+  --shadow:    0 12px 28px rgba(106,62,161,.14), 0 4px 14px rgba(106,62,161,.10);
+}
+
+/* container */
+.hero{
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(28px, 5vw, 72px);
+  margin: 16px auto 32px;
+  background: linear-gradient(180deg, #ffffff 0%, var(--grape-50) 70%, #ffffff 100%);
+  box-shadow: var(--shadow);
+  isolation: isolate;
+}
+
+/* soft mesh glow, toned down to avoid washing text */
+.hero-bg{
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 85% 10%, var(--grape-200), transparent 70%),
+    radial-gradient(40% 35% at 20% 0%,  #e9f1ff, transparent 70%),
+    radial-gradient(30% 25% at 50% 100%, #ffe9f3, transparent 70%);
+  filter: blur(24px) saturate(106%);
+  opacity: .65;      /* ↓ from .9 to keep text crisp */
+  z-index: -1;
+}
+
+/* headings */
+.hero-title{
+  position: relative;
+  z-index: 1;
+  color: #1a3b00;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  text-shadow: 0 1px 2px rgba(0,0,0,.06); /* subtle pop without haze */
+  margin: 0 0 .4rem 0;
+}
+/* the second line is currently an <h3 class="display-5"> — make it smaller for hierarchy */
+.hero h3.hero-title{
+  font-size: clamp(1.15rem, 1.1vw + 1rem, 1.6rem);
+  font-weight: 700;
+  color: var(--ink-700);
+  text-shadow: none;
+  margin-top: .2rem;
+}
+
+/* lead/body */
+.hero-lead{
+  font-size: clamp(1.02rem, 1.05vw + .9rem, 1.28rem);
+  max-width: 58ch;
+  color: var(--ink-700);
+  margin: .4rem 0 0 0;
+}
+
+/* buttons */
+.btn-pill{ border-radius: 999px !important; padding: 12px 18px !important; }
+
+.btn-primary{
+  background: var(--grape-600) !important;
+  border-color: var(--grape-600) !important;
+  color: #fff !important;
+}
+.btn-primary:hover,
+.btn-primary:focus{
+  background: var(--grape-700) !important;
+  border-color: var(--grape-700) !important;
+}
+.btn-outline-primary{
+  color: var(--grape-600) !important;
+  border-color: var(--grape-400) !important;
+  background: rgba(106,62,161,.06) !important;
+}
+.btn-outline-primary:hover,
+.btn-outline-primary:focus{
+  color: #fff !important;
+  background: var(--grape-600) !important;
+  border-color: var(--grape-600) !important;
+}
+.btn:focus-visible{ box-shadow: 0 0 0 .2rem var(--ring) !important; outline: none; }
+
+/* trust stats chips */
+.hero-stats{
+  display: flex; flex-wrap: wrap;
+  gap: 12px 18px; padding: 0; margin: 0;
+  list-style: none; font-size: .96rem; color: var(--ink-700);
+}
+.hero-stats li{
+  display: inline-flex; align-items: baseline; gap: 8px;
+  padding: 8px 12px;
+  background: var(--chip-bg);
+  border: 1px solid var(--chip-bd);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+/* ensure links remain readable */
+.hero a{ color: var(--grape-600); }
+.hero a:hover{ color: var(--grape-700); }
+
+/* optional: ensure bootstrap .display-5 doesn’t overshoot on small screens */
+@media (max-width: 576px){
+  .display-5{ font-size: 1.75rem; }
+}
+
+/* dark mode kept soft (not too dark) */
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink-900:#f3f0f7;
+    --ink-700:#e2daee;
+    --ring: rgba(180,150,220,.35);
+  }
+  .hero{
+    background: linear-gradient(180deg, #25163a 0%, #2e1b48 70%, #25163a 100%);
+    box-shadow: 0 12px 28px rgba(106,62,161,.22), 0 4px 14px rgba(88,28,135,.16);
+  }
+  .hero-bg{ opacity: .5; }
+  .hero-stats li{
+    background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.12);
+  }
+}
+.hero .text-muted {
+  color: #f7fcfc !important;  /* or var(--grape-600) */
+}
